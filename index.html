@@ -175,12 +175,15 @@ nav {
   position: absolute;
   top: 50%; left: 50%; transform: translate(-50%, -44%);
   z-index: 8; text-align: center;
+  width: max-content;
+  max-width: calc(100% - 96px);
 }
 .hero-title-inner {
   background: rgba(242,230,206,0.94);
   border: 3px solid var(--brown);
   padding: 20px 48px 16px;
   position: relative;
+  word-break: keep-all;
 }
 .hero-title-inner::before {
   content: ''; position: absolute;
@@ -654,13 +657,95 @@ footer {
 @media (max-width: 600px) {
   .section { padding: 56px 20px; }
   .steps-grid { grid-template-columns: 1fr; }
-  .hero-title-jp { font-size: 3.5rem; }
-  .hero-title-inner { padding: 16px 28px 12px; }
-  nav { padding: 0 20px; }
-  .hero-stamps { gap: 2px; }
-  .stamp { padding: 5px 10px; font-size: 0.65rem; }
+
+  /* Hero frame tighter to give content more room */
+  .hero-frame { inset: 64px 16px 16px; }
+
+  /* Sun a bit smaller */
+  .hero-sun {
+    width: 88px; height: 88px;
+    top: calc(56px + 5%);
+    box-shadow: 0 0 0 14px rgba(240,192,80,0.15), 0 0 0 28px rgba(240,192,80,0.07);
+  }
+
+  /* Title block: explicit width prevents per-char wrapping */
+  .hero-title-block {
+    width: calc(100% - 56px);
+    max-width: 340px;
+    top: 46%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-title-inner { padding: 16px 20px 12px; }
+  .hero-title-jp {
+    font-size: 3rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-label-top {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+  }
+  .hero-subtitle {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    gap: 8px;
+  }
+  .hero-subtitle::before, .hero-subtitle::after { width: 18px; }
+
+  /* Stamps positioned just below title (not at water level) */
+  .hero-stamps {
+    bottom: auto;
+    top: 72%;
+    gap: 4px;
+    padding: 0 28px;
+  }
+  .stamp {
+    padding: 4px 9px;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* Scroll indicator pinned to bottom */
+  .hero-scroll { bottom: 18px; }
+
+  nav { padding: 0 16px; }
+  .nav-logo { font-size: 1rem; letter-spacing: 0.05em; }
+
   .about-facts { grid-template-columns: 1fr; }
   .fact-item:nth-child(2n) { border-right: 1px solid rgba(61,46,26,0.2); }
+
+  /* Prevent SVG illustration from overflowing narrow screens */
+  .about-illus { padding: 16px; min-height: 320px; }
+  .about-illus > svg { max-width: 100%; height: auto; }
+
+  /* Pricing & step cards a touch tighter */
+  .price-card { padding: 32px 24px; }
+  .price-card-name { font-size: 1.4rem; }
+  .price-amount { font-size: 2.4rem; }
+  .step-item { padding: 28px 20px; }
+
+  /* Access map shorter on mobile */
+  .access-map-wrap iframe { height: 260px; }
+  .access-row { grid-template-columns: 64px 1fr; gap: 8px; }
+
+  .ig-box { padding: 40px 24px; }
+  .ig-coming { font-size: 1.5rem; }
+  .ig-input { width: 100%; max-width: 260px; }
+
+  footer { padding: 36px 20px 24px; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+  .footer-links { gap: 16px 20px; }
+}
+
+/* Very narrow phones (≤380px) */
+@media (max-width: 380px) {
+  .hero-title-jp { font-size: 2.5rem; }
+  .hero-title-inner { padding: 14px 16px 10px; }
+  .hero-label-top { font-size: 0.55rem; letter-spacing: 0.14em; }
+  .hero-subtitle { font-size: 0.65rem; }
+  .stamp { padding: 3px 7px; font-size: 0.55rem; letter-spacing: 0.04em; }
+  .hero-stamps { gap: 3px; padding: 0 20px; }
+  .nav-logo { font-size: 0.9rem; }
 }
 </style>
 </head>
